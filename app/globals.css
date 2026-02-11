@@ -41,6 +41,9 @@ body {
 html {
   scroll-behavior: smooth;
 }
+section {
+  scroll-margin-top: 100px;
+}
 .background-animation {
   position: fixed;
   inset: 0;

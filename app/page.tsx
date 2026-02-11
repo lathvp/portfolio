@@ -27,7 +27,14 @@ export default function Home() {
   <a href="#projects" className="hover:text-blue-500">Projects</a>
   <a href="#experience" className="hover:text-blue-500">Experience</a>
   <a href="#contact" className="hover:text-blue-500">Contact</a>
-</div>
+
+  <button
+    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+    className="px-3 py-1 border rounded-md hover:bg-white/10 transition"
+  >
+      {theme === "dark" ? "Light Mode" : "Dark Mode"}
+      </button>
+    </div>
   </div>
 </nav>
 
