@@ -1,65 +1,159 @@
+"use client";
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) return null;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-background text-foreground transition-colors duration-300">
+      <div className="background-animation" />
+
+
+      {/* Navbar */}
+  <nav className="fixed top-0 left-0 right-0 backdrop-blur-md bg-background/70 border-b z-50">
+  <div className="flex justify-between items-center px-8 py-4 max-w-6xl mx-auto">
+    <h1 className="font-bold text-lg">Lathaniel Pamisa</h1>
+<div className="flex gap-6 text-sm">
+  <a href="#about" className="hover:text-blue-500">About</a>
+  <a href="#skills" className="hover:text-blue-500">Skills</a>
+  <a href="#projects" className="hover:text-blue-500">Projects</a>
+  <a href="#experience" className="hover:text-blue-500">Experience</a>
+  <a href="#contact" className="hover:text-blue-500">Contact</a>
+</div>
+  </div>
+</nav>
+
+      {/* Hero */}
+      <section className="text-center py-24 px-6 mt-24">
+  <div className="flex flex-col items-center">
+
+    <Image
+      src="/images/profile.jpg"
+      alt="Lathaniel Pamisa"
+      width={160}
+      height={160}
+      className="rounded-full border-4 border-white/20 shadow-lg mb-6"
+    />
+
+    <motion.h2
+      initial={{ opacity: 0, y: -40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent"
+    >
+      AI • Automation • 3D Printing
+    </motion.h2>
+
+    <motion.p
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.4 }}
+      className="mt-6 text-lg max-w-2xl"
+    >
+      Computer Engineering graduate focused on intelligent systems,
+      automation technologies, and innovative 3D printing solutions.
+    </motion.p>
+
+  </div>
+</section >
+
+      {/* About */}
+      <section id="about" className="max-w-4xl mx-auto px-6 py-20">
+        <h3 className="text-3xl font-semibold mb-6">About</h3>
+        <p className="leading-relaxed">
+          I am passionate about developing smart systems that combine software and hardware integration.
+          My academic and hands-on experiences focus on automation, system efficiency, and modern
+          manufacturing solutions using emerging technologies.
+        </p>
+      </section>
+
+      {/* Skills */}
+      <section id="skills" className="max-w-4xl mx-auto px-6 py-20">
+        <h3 className="text-3xl font-semibold mb-8">Technical Skills</h3>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {[
+            "Java",
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Git & GitHub",
+            "Basic Networking",
+            "Windows System Configuration",
+            "Remote Support Tools",
+            "3D Printing Workflow",
+            "AI & Automation Systems",
+          ].map((skill) => (
+            <motion.div
+              key={skill}
+              whileHover={{ scale: 1.05 }}
+              className="border p-4 rounded-xl text-center"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              {skill}
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Thesis Project */}
+      <section id="projects"className="max-w-4xl mx-auto px-6 py-20">
+        <h3 className="text-3xl font-semibold mb-8">Featured Project</h3>
+
+        <div className="border rounded-2xl p-6">
+          <h4 className="text-xl font-bold">
+            3D Cement/Clay Printer with Integrated Curing System
+          </h4>
+          <p className="mt-4">
+            Developed a 3D cement/clay printer capable of producing customized
+            precast designs without traditional molds. The system integrates
+            a curing mechanism to reduce solidification time and improve
+            production efficiency through slicing software-based model generation.
           </p>
+
+          <div className="mt-6">
+            <iframe
+              className="w-full h-80 md:h-96 rounded-xl"
+              src="https://www.youtube.com/embed/Aq5WXmQQooo"
+              title="Thesis Video"
+              allowFullScreen
+            ></iframe>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Experience */}
+      <section id="experience" className="max-w-4xl mx-auto px-6 py-20">
+        <h3 className="text-3xl font-semibold mb-6">Experience</h3>
+        <ul className="space-y-4">
+          <li>
+            <strong>Tech & Sales Representative (OJT)</strong> – YMCom Computer Supplies
+          </li>
+          <li>
+            <strong>Assistant Operator</strong> – ASAFE Aldrin Printing Services
+          </li>
+        </ul>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="max-w-4xl mx-auto px-6 py-20 text-center">
+        <h3 className="text-3xl font-semibold mb-6">Contact</h3>
+        <p>Email: lathanielpamisa0413@gmail.com</p>
+        <p>GitHub: github.com/lathvp</p>
+        <p>LinkedIn: linkedin.com/in/lathaniel-pamisa-b7100036a</p>
+      </section>
+<button
+  onClick={() => window.scrollTo({ top: 1000, behavior: "smooth" })}
+>
+  Test Scroll
+</button>
+
+    </main>
   );
 }
