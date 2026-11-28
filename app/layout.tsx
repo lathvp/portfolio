@@ -1,9 +1,28 @@
+import type { Metadata } from "next";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./providers/theme-provider";
 
-export const metadata = {
-  title: "Lathaniel Pamisa",
-  description: "AI | Automation | 3D Printing Portfolio",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const title = "Lathaniel Pamisa | IT Support & Automation";
+const description =
+  "Computer Engineering graduate focused on IT support and automation. Portfolio, projects, and contact details.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    images: ["/images/profile.jpg"],
+  },
+  // Kapag naka-deploy na, ilagay ang URL dito para gumana nang tama ang link previews:
+  // metadataBase: new URL("https://your-site.vercel.app"),
 };
 
 export default function RootLayout({
@@ -13,10 +32,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+      <body className={`${geistSans.variable} antialiased`}>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
