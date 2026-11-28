@@ -87,7 +87,7 @@ const EXPERIENCE: Job[] = [
   {
     role: "Tech & Sales Representative (OJT)",
     company: "YMCom Computer Supplies",
-    period: "", // TODO: ilagay ang dates
+    period: "Mar 2025 – May 2025",
     // TODO: 2–3 bullets ng totoong ginawa mo, hal:
     // "Diagnosed and repaired customer PCs and laptops"
     // "Assisted customers in choosing compatible components"
