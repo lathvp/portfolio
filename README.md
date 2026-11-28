@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lathaniel Pamisa — Portfolio
 
-## Getting Started
+Personal portfolio of Lathaniel Pamisa, a Computer Engineering graduate focused on **IT support and automation**.
 
-First, run the development server:
+**Live site:** _add your Vercel link here_
+
+<!-- Add a screenshot: save it as public/screenshot.png, then uncomment the line below -->
+<!-- ![Portfolio screenshot](public/screenshot.png) -->
+
+## Featured project
+
+**3D Cement/Clay Printer with Integrated Curing System** — undergraduate thesis. A 3D printer for customized precast designs without traditional molds, with an integrated curing system that shortens solidification time. [Watch the demo](https://www.youtube.com/watch?v=Aq5WXmQQooo)
+
+## Built with
+
+- Next.js and React
+- Tailwind CSS
+- Framer Motion
+- next-themes (dark/light mode)
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: lathanielpamisa0413@gmail.com
+- LinkedIn: [lathaniel-pamisa](https://www.linkedin.com/in/lathaniel-pamisa-b7100036a)
