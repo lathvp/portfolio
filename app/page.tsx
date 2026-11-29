@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#work", label: "Hands-on" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
@@ -129,6 +130,36 @@ const PROJECTS: Project[] = [
   //   tools: ["Router config", "VLAN"],
   //   link: "https://github.com/lathvp/...",
   // },
+];
+
+const WORK_VIDEO = {
+  src: "/videos/pc-build-timelapse.mp4",
+  poster: "/images/work/pc-build-timelapse-poster.jpg",
+  caption: "Custom PC build timelapse, from empty case to first boot",
+};
+
+const WORK_PHOTOS = [
+  {
+    src: "/images/work/pc-build-install.jpg",
+    alt: "Lathaniel installing components inside a desktop PC case",
+    width: 750,
+    height: 1000,
+    caption: "Installing components in a customer's PC",
+  },
+  {
+    src: "/images/work/pc-build-cables.jpg",
+    alt: "Lathaniel routing power cables in a white PC case",
+    width: 750,
+    height: 1000,
+    caption: "Routing cables in a new build",
+  },
+  {
+    src: "/images/work/cctv-dvr-setup.jpg",
+    alt: "DVR connected to a monitor showing CCTV camera feeds during installation",
+    width: 450,
+    height: 1000,
+    caption: "Setting up a DVR and checking camera feeds on a CCTV installation",
+  },
 ];
 
 type Job = {
@@ -479,6 +510,40 @@ export default function Home() {
                 </a>
               )}
             </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Hands-on work */}
+      <Section id="work" title="Hands-on Work">
+        <p className="mb-6 opacity-90">
+          Photos and video from my OJT at YMCom Computer Supplies.
+        </p>
+        <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
+          <figure className="col-span-2 md:col-span-1 md:row-span-1">
+            <video
+              src={WORK_VIDEO.src}
+              poster={WORK_VIDEO.poster}
+              controls
+              muted
+              playsInline
+              preload="none"
+              className="w-full aspect-[9/16] object-cover rounded-xl bg-black"
+            />
+            <figcaption className="mt-2 text-xs opacity-70">{WORK_VIDEO.caption}</figcaption>
+          </figure>
+          {WORK_PHOTOS.map((ph) => (
+            <figure key={ph.src}>
+              <Image
+                src={ph.src}
+                alt={ph.alt}
+                width={ph.width}
+                height={ph.height}
+                sizes="(max-width: 768px) 50vw, 25vw"
+                className="w-full aspect-[9/16] object-cover rounded-xl"
+              />
+              <figcaption className="mt-2 text-xs opacity-70">{ph.caption}</figcaption>
+            </figure>
           ))}
         </div>
       </Section>
