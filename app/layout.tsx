@@ -12,17 +12,28 @@ const title = "Lathaniel Pamisa | IT Support & Automation";
 const description =
   "Computer Engineering graduate focused on IT support and automation. Portfolio, projects, and contact details.";
 
+// Vercel sets VERCEL_PROJECT_PRODUCTION_URL automatically, so link previews keep
+// working even if the site's address changes later.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title,
   description,
   openGraph: {
     title,
     description,
     type: "website",
-    images: ["/images/profile.jpg"],
+    url: "/",
+    siteName: "Lathaniel Pamisa",
   },
-  // Kapag naka-deploy na, ilagay ang URL dito para gumana nang tama ang link previews:
-  // metadataBase: new URL("https://your-site.vercel.app"),
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({

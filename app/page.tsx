@@ -8,6 +8,16 @@ import { ThemeToggle } from "./components/theme-toggle";
 // I-edit mo lang ang mga data sa ibaba — hindi mo na kailangang galawin ang layout.
 // ---------------------------------------------------------------------------
 
+// Mabilisang buod sa itaas ng page. Palitan ang LOCATION kapag alam mo na
+// kung onsite, hybrid o remote ang hanap mo, hal. "Bulacan, PH · Open to onsite or hybrid".
+const OPEN_TO_WORK = true;
+const LOCATION = "Bulacan, Philippines";
+const QUICK_FACTS = [
+  "BS Computer Engineering, 2025",
+  "IT Tech OJT at YMCom",
+  "Capstone Project Manager",
+];
+
 // Ilagay ang resume mo sa /public/resume.pdf, tapos gawin itong "/resume.pdf".
 // Habang walang laman, hindi lalabas ang "Download Resume" button.
 const RESUME_URL = "";
@@ -351,6 +361,13 @@ export default function Home() {
             className="rounded-full border-4 border-foreground/15 shadow-lg mb-6 object-cover"
           />
 
+          {OPEN_TO_WORK && (
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-green-500/60 bg-green-500/10 px-4 py-1 text-sm text-green-600 dark:text-green-300">
+              <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" aria-hidden />
+              Open to work · {LOCATION}
+            </span>
+          )}
+
           <motion.h2
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -359,6 +376,22 @@ export default function Home() {
           >
             IT Support & Automation
           </motion.h2>
+
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mt-5 flex flex-wrap justify-center gap-2 text-sm"
+          >
+            {QUICK_FACTS.map((f) => (
+              <li
+                key={f}
+                className="rounded-full border border-foreground/15 bg-foreground/5 px-3 py-1"
+              >
+                {f}
+              </li>
+            ))}
+          </motion.ul>
 
           <motion.p
             initial={{ opacity: 0 }}
