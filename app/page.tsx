@@ -63,6 +63,10 @@ type Project = {
   solution?: string;
   role?: string;
   image?: { src: string; alt: string; width: number; height: number; caption?: string };
+  showcase?: {
+    video?: { src: string; poster: string; caption: string };
+    photos?: { src: string; alt: string; width: number; height: number; caption: string }[];
+  };
   challenges?: { issue: string; fix: string }[];
   learned?: string;
   tools?: string[];
@@ -87,6 +91,29 @@ const PROJECTS: Project[] = [
       width: 520,
       height: 552,
       caption: "Printer frame design (107 × 66 × 75 cm)",
+    },
+    showcase: {
+      video: {
+        src: "/videos/thesis-best-print.mp4",
+        poster: "/images/thesis/best-print-poster.jpg",
+        caption: "Our best print: a decorative precast tile, printed layer by layer (3× speed)",
+      },
+      photos: [
+        {
+          src: "/images/thesis/finished-print.jpg",
+          alt: "Finished cement/clay lattice tile on the printer bed",
+          width: 562,
+          height: 1000,
+          caption: "The finished tile, no mold needed",
+        },
+        {
+          src: "/images/thesis/extruder-closeup.jpg",
+          alt: "Close-up of the extruder nozzle depositing cement/clay",
+          width: 450,
+          height: 1000,
+          caption: "Close-up of the extruder laying down material",
+        },
+      ],
     },
     highlights: [
       "Model-to-print workflow: 3D models sliced in Ultimaker Cura into G-code, read by Marlin firmware on an Arduino Mega 2560",
@@ -439,6 +466,43 @@ export default function Home() {
                   </figure>
                 )}
               </div>
+
+              {p.showcase && (
+                <div className="mt-6">
+                  <h5 className="font-semibold">See it in action</h5>
+                  <div className="mt-3 grid gap-4 grid-cols-2 md:grid-cols-3">
+                    {p.showcase.video && (
+                      <figure className="col-span-2 md:col-span-1">
+                        <video
+                          src={p.showcase.video.src}
+                          poster={p.showcase.video.poster}
+                          controls
+                          muted
+                          playsInline
+                          preload="none"
+                          className="w-full aspect-[9/16] object-cover rounded-xl bg-black"
+                        />
+                        <figcaption className="mt-2 text-xs opacity-70">
+                          {p.showcase.video.caption}
+                        </figcaption>
+                      </figure>
+                    )}
+                    {p.showcase.photos?.map((ph) => (
+                      <figure key={ph.src}>
+                        <Image
+                          src={ph.src}
+                          alt={ph.alt}
+                          width={ph.width}
+                          height={ph.height}
+                          sizes="(max-width: 768px) 50vw, 33vw"
+                          className="w-full aspect-[9/16] object-cover rounded-xl"
+                        />
+                        <figcaption className="mt-2 text-xs opacity-70">{ph.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {p.highlights && p.highlights.length > 0 && (
                 <div className="mt-6">
