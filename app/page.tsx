@@ -25,29 +25,40 @@ const SKILL_GROUPS = [
     title: "IT Support",
     skills: [
       "Hardware & Software Troubleshooting",
-      "Windows System Configuration",
+      "Windows Installation & Configuration",
+      "Driver & Firmware Updates",
+      "Printer Setup & Diagnostics",
       "Remote Support Tools",
-      "Basic Networking",
+      "Basic Networking (LAN Cabling)",
     ],
   },
   {
-    title: "Automation & Hardware",
+    title: "Hardware & Automation",
     skills: [
-      "3D Printing Workflow",
-      "Hardware–Software Integration",
-      // Halimbawa ng puwedeng idagdag kapag natutunan mo na:
-      // "PowerShell Scripting", "Python Automation", "Arduino"
+      "PC Assembly & Upgrades",
+      "Preventive Maintenance",
+      "Arduino & Marlin Firmware",
+      "Stepper Motors & Sensors",
+      "3D Printing (Ultimaker Cura)",
     ],
   },
   {
-    title: "Development",
-    skills: ["Java", "React", "Next.js", "Tailwind CSS", "Git & GitHub"],
+    title: "Software & Tools",
+    skills: [
+      "Python",
+      "Java",
+      "Basic SQL",
+      "React & Next.js",
+      "Git & GitHub",
+      "Microsoft Office",
+    ],
   },
 ];
 
 type Project = {
   title: string;
   description: string;
+  role?: string;
   tools?: string[];
   highlights?: string[];
   videoId?: string;
@@ -56,15 +67,24 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    title: "3D Cement/Clay Printer with Integrated Curing System",
+    title: "3D Cement/Clay Printer with Curing Machine",
     description:
-      "Undergraduate thesis: a 3D cement/clay printer that produces customized precast designs without traditional molds. An integrated curing mechanism reduces solidification time, and models are generated through slicing software.",
-    // TODO: Ilagay ang mga totoong tools na ginamit, hal. ["Arduino", "Marlin Firmware", "Cura"]
-    tools: [],
-    // TODO: Ilagay kung ano mismo ang ginawa MO at anumang resulta na may numero.
-    // Hal: "Built and calibrated the stepper motor and extruder system"
-    //      "Reduced curing time from X hours to Y hours"
-    highlights: [],
+      "Undergraduate thesis (4-member team, 2024): a 3D printer that builds custom precast cement/clay designs without traditional molds. A curing system works layer by layer during printing to cut the days normally spent waiting for precast to harden.",
+    role: "Project Manager",
+    highlights: [
+      "Built a model-to-print workflow: 3D models sliced in Ultimaker Cura into G-code, read by Marlin firmware on an Arduino Mega 2560",
+      "Drove the X, Y and Z axes with NEMA 17/23 stepper motors through TB6600 and DRV8825 drivers, with endstop switches for homing",
+      "Integrated a curing system that heats each finished layer at 160°C, triggered by ultrasonic sensors, with a fan cooling system",
+      "Troubleshot hardware during testing: endstop wiring, extruder and pump sync, unstable heater connections, and a voltage problem on the controller board",
+    ],
+    tools: [
+      "Arduino Mega 2560",
+      "Marlin Firmware",
+      "Ultimaker Cura",
+      "Pronterface",
+      "Stepper Motors",
+      "Ultrasonic & NTC Sensors",
+    ],
     videoId: "Aq5WXmQQooo",
   },
   // Magdagdag pa ng projects dito, hal. home lab, PC build, automation script:
@@ -86,18 +106,35 @@ type Job = {
 const EXPERIENCE: Job[] = [
   {
     role: "Tech & Sales Representative (OJT)",
-    company: "YMCom Computer Supplies",
-    period: "", // TODO: ilagay ang dates
-    // TODO: 2–3 bullets ng totoong ginawa mo, hal:
-    // "Diagnosed and repaired customer PCs and laptops"
-    // "Assisted customers in choosing compatible components"
-    highlights: [],
+    company: "YMCom Computer Supplies · Bulacan",
+    period: "Mar 2025 – May 2025",
+    highlights: [
+      "Assembled custom PCs (CPU, motherboard, RAM, SSD, GPU, PSU) with clean cable management for airflow, then tested each build",
+      "Diagnosed and repaired PC issues: replaced faulty drives, reinstalled Windows, and updated drivers and firmware",
+      "Troubleshot printers for print-quality problems, paper jams and hardware faults",
+      "Recommended components based on each customer's needs and budget, explaining technical options in plain language",
+      "Maintained inventory of computer supplies and coordinated product availability with the sales team",
+    ],
+  },
+  {
+    role: "Project Manager, Capstone Project",
+    company: "STI College San Jose del Monte",
+    period: "Jul 2023 – Dec 2024",
+    highlights: [
+      "Led a 4-member team building a 3D cement/clay printer, coordinating hardware, software and mechanical work",
+      "Organized assembly, calibration, testing and troubleshooting, and kept schedules and task assignments on track",
+      "Managed technical documentation and progress reports, and coordinated with suppliers and industry interviewees",
+    ],
   },
   {
     role: "Assistant Operator",
-    company: "ASAFE Aldrin Printing Services",
-    period: "", // TODO: ilagay ang dates
-    highlights: [],
+    company: "ASAFE Aldrin Printing Services · Bulacan",
+    period: "Apr 2019 – Mar 2020",
+    highlights: [
+      "Operated printing equipment and supported daily production",
+      "Helped senior operators with equipment setup and troubleshooting",
+      "Maintained quality control so projects finished on time and accurately",
+    ],
   },
 ];
 
@@ -262,12 +299,14 @@ export default function Home() {
       {/* About */}
       <Section id="about" title="About">
         <p className="leading-relaxed">
-          I&apos;m a Computer Engineering graduate looking to grow in IT support and
-          automation. I like understanding how systems work end to end, from hardware
-          and operating systems to the software that ties them together, and finding
-          ways to troubleshoot issues quickly and automate repetitive work. My thesis
-          on a 3D cement/clay printer gave me hands-on experience integrating
-          mechanical, electronic, and software components into one working system.
+          I&apos;m a Computer Engineering graduate of STI College San Jose del Monte
+          (2025) looking to grow in IT support and automation. During my OJT at YMCom
+          Computer Supplies, I built and upgraded PCs, reinstalled and configured
+          Windows, and troubleshot computers and printers for real customers. For my
+          thesis, I served as project manager of a team that built a 3D cement/clay
+          printer with a curing system, working hands-on with Arduino, Marlin firmware,
+          stepper motors and sensors. I enjoy finding the root cause of a problem and
+          explaining the fix in a way anyone can understand.
         </p>
       </Section>
 
@@ -293,6 +332,9 @@ export default function Home() {
           {PROJECTS.map((p) => (
             <div key={p.title} className="border border-foreground/15 rounded-2xl p-6">
               <h4 className="text-xl font-bold">{p.title}</h4>
+              {p.role && (
+                <p className="mt-1 text-sm text-blue-500 font-medium">My role: {p.role}</p>
+              )}
               <p className="mt-4 leading-relaxed">{p.description}</p>
 
               {p.highlights && p.highlights.length > 0 && (
