@@ -72,6 +72,7 @@ type Project = {
   tools?: string[];
   highlights?: string[];
   videoId?: string;
+  demoVideo?: { src: string; poster: string; caption: string };
   link?: string;
 };
 
@@ -148,7 +149,11 @@ const PROJECTS: Project[] = [
       "Stepper Motors",
       "Ultrasonic & NTC Sensors",
     ],
-    videoId: "Aq5WXmQQooo",
+    demoVideo: {
+      src: "/videos/thesis-demo.mp4",
+      poster: "/images/thesis/demo-poster.jpg",
+      caption: "Full demo: slicing the model in Ultimaker Cura, sending it to the printer, and printing",
+    },
   },
   // Magdagdag pa ng projects dito, hal. home lab, PC build, automation script:
   // {
@@ -548,6 +553,23 @@ export default function Home() {
                     <Tag key={t}>{t}</Tag>
                   ))}
                 </div>
+              )}
+
+              {p.demoVideo && (
+                <figure className="mt-6">
+                  <h5 className="font-semibold mb-3">Full demo</h5>
+                  <video
+                    src={p.demoVideo.src}
+                    poster={p.demoVideo.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    className="w-full max-w-sm mx-auto aspect-[9/16] object-cover rounded-xl bg-black"
+                  />
+                  <figcaption className="mt-2 text-xs opacity-70 text-center">
+                    {p.demoVideo.caption}
+                  </figcaption>
+                </figure>
               )}
 
               {p.videoId && (

@@ -9,7 +9,7 @@ Personal portfolio of Lathaniel Pamisa, a Computer Engineering graduate focused 
 
 ## Featured project
 
-**3D Cement/Clay Printer with Integrated Curing System** — undergraduate thesis. A 3D printer for customized precast designs without traditional molds, with an integrated curing system that shortens solidification time. [Watch the demo](https://www.youtube.com/watch?v=Aq5WXmQQooo)
+**3D Cement/Clay Printer with Curing Machine** — undergraduate thesis. A 3D printer for customized precast designs without traditional molds, with an integrated curing system that shortens solidification time. A demo video is on the live site.
 
 ## Built with
 
