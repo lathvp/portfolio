@@ -8,10 +8,10 @@ import { ThemeToggle } from "./components/theme-toggle";
 // I-edit mo lang ang mga data sa ibaba — hindi mo na kailangang galawin ang layout.
 // ---------------------------------------------------------------------------
 
-// Mabilisang buod sa itaas ng page. Palitan ang LOCATION kapag alam mo na
-// kung onsite, hybrid o remote ang hanap mo, hal. "Bulacan, PH · Open to onsite or hybrid".
+// Mabilisang buod sa itaas ng page.
 const OPEN_TO_WORK = true;
-const LOCATION = "Bulacan, Philippines";
+const LOCATION = "Bulacan, PH";
+const WORK_TYPE = "Onsite, hybrid or remote";
 const QUICK_FACTS = [
   "BS Computer Engineering, 2025",
   "IT Tech OJT at YMCom",
@@ -362,9 +362,9 @@ export default function Home() {
           />
 
           {OPEN_TO_WORK && (
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-green-500/60 bg-green-500/10 px-4 py-1 text-sm text-green-600 dark:text-green-300">
+            <span className="mb-4 inline-flex flex-wrap justify-center items-center gap-2 rounded-full border border-green-500/60 bg-green-500/10 px-4 py-1 text-sm text-green-600 dark:text-green-300">
               <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" aria-hidden />
-              Open to work · {LOCATION}
+              Open to work · {LOCATION} · {WORK_TYPE}
             </span>
           )}
 
@@ -676,7 +676,8 @@ export default function Home() {
       {/* Contact */}
       <Section id="contact" title="Contact">
         <p className="mb-6">
-          Open to IT support and automation roles. Feel free to reach out.
+          Open to IT support and automation roles, whether onsite, hybrid or remote.
+          Feel free to reach out.
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
           {CONTACTS.map((c) => (
