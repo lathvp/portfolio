@@ -58,7 +58,12 @@ const SKILL_GROUPS = [
 type Project = {
   title: string;
   description: string;
+  problem?: string;
+  solution?: string;
   role?: string;
+  image?: { src: string; alt: string; width: number; height: number; caption?: string };
+  challenges?: { issue: string; fix: string }[];
+  learned?: string;
   tools?: string[];
   highlights?: string[];
   videoId?: string;
@@ -69,14 +74,44 @@ const PROJECTS: Project[] = [
   {
     title: "3D Cement/Clay Printer with Curing Machine",
     description:
-      "Undergraduate thesis (4-member team, 2024): a 3D printer that builds custom precast cement/clay designs without traditional molds. A curing system works layer by layer during printing to cut the days normally spent waiting for precast to harden.",
+      "Undergraduate thesis (4-member team, 2024) at STI College San Jose del Monte.",
+    problem:
+      "Traditional precast production needs a separate mold for every design, and curing usually takes about a day or more. Custom designs from customers are slow and costly to make.",
+    solution:
+      "A 3D printer that builds precast cement/clay pieces layer by layer from a digital model, with no mold needed. A built-in curing system heats each finished layer during printing to speed up hardening.",
     role: "Project Manager",
+    image: {
+      src: "/images/thesis-printer-design.jpg",
+      alt: "3D design of the cement/clay printer frame with dimensions",
+      width: 520,
+      height: 552,
+      caption: "Printer frame design (107 × 66 × 75 cm)",
+    },
     highlights: [
-      "Built a model-to-print workflow: 3D models sliced in Ultimaker Cura into G-code, read by Marlin firmware on an Arduino Mega 2560",
-      "Drove the X, Y and Z axes with NEMA 17/23 stepper motors through TB6600 and DRV8825 drivers, with endstop switches for homing",
-      "Integrated a curing system that heats each finished layer at 160°C, triggered by ultrasonic sensors, with a fan cooling system",
-      "Troubleshot hardware during testing: endstop wiring, extruder and pump sync, unstable heater connections, and a voltage problem on the controller board",
+      "Model-to-print workflow: 3D models sliced in Ultimaker Cura into G-code, read by Marlin firmware on an Arduino Mega 2560",
+      "X, Y and Z axes driven by NEMA 17/23 stepper motors through TB6600 and DRV8825 drivers, with endstop switches for homing",
+      "Curing system that heats each finished layer at 160°C, triggered by ultrasonic sensors, with a fan cooling system",
     ],
+    challenges: [
+      {
+        issue: "The controller board malfunctioned whenever the LCD screen was connected.",
+        fix: "Traced it to the LCD drawing too much current and causing a voltage problem, so we replaced the board and ran the printer without the LCD.",
+      },
+      {
+        issue: "Motors didn't stop at their home positions.",
+        fix: "Found loose endstop connections, rewired them, and adjusted the Marlin firmware so the switches were read correctly.",
+      },
+      {
+        issue: "Material came out unevenly.",
+        fix: "Synchronized the extruder with the material pump so deposition stayed accurate.",
+      },
+      {
+        issue: "The curing heater kept cutting out.",
+        fix: "Replaced the loose wiring with solid copper and added thermal insulation, which made it stable.",
+      },
+    ],
+    learned:
+      "Most problems came down to wiring, power or configuration. Checking connections first, isolating one part at a time, and documenting each fix is the same approach I now use in IT troubleshooting.",
     tools: [
       "Arduino Mega 2560",
       "Marlin Firmware",
@@ -101,6 +136,7 @@ type Job = {
   company: string;
   period?: string; // hal. "Jan 2024 – Apr 2024"
   highlights?: string[];
+  quote?: { text: string; by: string };
 };
 
 const EXPERIENCE: Job[] = [
@@ -110,11 +146,16 @@ const EXPERIENCE: Job[] = [
     period: "Mar 2025 – May 2025",
     highlights: [
       "Assembled custom PCs (CPU, motherboard, RAM, SSD, GPU, PSU) with clean cable management for airflow, then tested each build",
-      "Diagnosed and repaired PC issues: replaced faulty drives, reinstalled Windows, and updated drivers and firmware",
+      "Diagnosed and repaired PC issues: replaced faulty drives, installed Windows 10/11, and updated drivers and firmware",
+      "Tested CCTV components (DVRs, power supplies) and helped a technician install a complete CCTV system at a customer site",
       "Troubleshot printers for print-quality problems, paper jams and hardware faults",
       "Recommended components based on each customer's needs and budget, explaining technical options in plain language",
       "Maintained inventory of computer supplies and coordinated product availability with the sales team",
     ],
+    quote: {
+      text: "Improved greatly during the OJT; with continued effort, will be well-prepared for future employment.",
+      by: "OJT Supervisor, YMCom Computer Supplies (performance appraisal)",
+    },
   },
   {
     role: "Project Manager, Capstone Project",
@@ -335,14 +376,75 @@ export default function Home() {
               {p.role && (
                 <p className="mt-1 text-sm text-blue-500 font-medium">My role: {p.role}</p>
               )}
-              <p className="mt-4 leading-relaxed">{p.description}</p>
+              <p className="mt-2 text-sm opacity-70">{p.description}</p>
+
+              <div className={p.image ? "mt-6 grid gap-6 md:grid-cols-[1fr_220px]" : "mt-6"}>
+                <div className="space-y-4">
+                  {p.problem && (
+                    <div>
+                      <h5 className="font-semibold">The problem</h5>
+                      <p className="mt-1 leading-relaxed">{p.problem}</p>
+                    </div>
+                  )}
+                  {p.solution && (
+                    <div>
+                      <h5 className="font-semibold">Our solution</h5>
+                      <p className="mt-1 leading-relaxed">{p.solution}</p>
+                    </div>
+                  )}
+                </div>
+                {p.image && (
+                  <figure className="text-center">
+                    <Image
+                      src={p.image.src}
+                      alt={p.image.alt}
+                      width={p.image.width}
+                      height={p.image.height}
+                      className="rounded-xl bg-white mx-auto"
+                    />
+                    {p.image.caption && (
+                      <figcaption className="mt-2 text-xs opacity-70">{p.image.caption}</figcaption>
+                    )}
+                  </figure>
+                )}
+              </div>
 
               {p.highlights && p.highlights.length > 0 && (
-                <ul className="mt-4 list-disc pl-5 space-y-1">
-                  {p.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
+                <div className="mt-6">
+                  <h5 className="font-semibold">What we built</h5>
+                  <ul className="mt-2 list-disc pl-5 space-y-1">
+                    {p.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {p.challenges && p.challenges.length > 0 && (
+                <div className="mt-6">
+                  <h5 className="font-semibold">Problems we troubleshot</h5>
+                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                    {p.challenges.map((c) => (
+                      <div key={c.issue} className="rounded-xl border border-foreground/15 p-4 text-sm">
+                        <p>
+                          <span className="font-semibold text-red-500">Issue: </span>
+                          {c.issue}
+                        </p>
+                        <p className="mt-2">
+                          <span className="font-semibold text-green-600">Fix: </span>
+                          {c.fix}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {p.learned && (
+                <div className="mt-6 rounded-xl bg-blue-500/10 p-4">
+                  <h5 className="font-semibold">What I learned</h5>
+                  <p className="mt-1 leading-relaxed">{p.learned}</p>
+                </div>
               )}
 
               {p.tools && p.tools.length > 0 && (
@@ -397,6 +499,12 @@ export default function Home() {
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
+              )}
+              {job.quote && (
+                <blockquote className="mt-4 border-l-4 border-foreground/20 pl-4 italic text-sm">
+                  &ldquo;{job.quote.text}&rdquo;
+                  <footer className="mt-1 not-italic opacity-70">— {job.quote.by}</footer>
+                </blockquote>
               )}
             </div>
           ))}
