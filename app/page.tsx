@@ -123,6 +123,20 @@ const PROJECTS: Project[] = [
           height: 1000,
           caption: "Close-up of the extruder laying down material",
         },
+        {
+          src: "/images/thesis/tile-top-ruler.jpg",
+          alt: "Top view of the printed lattice tile next to a ruler for scale",
+          width: 840,
+          height: 1000,
+          caption: "Printed lattice tile, with a ruler for scale",
+        },
+        {
+          src: "/images/thesis/tile-layers.jpg",
+          alt: "Side view of the printed tile showing the stacked printed layers",
+          width: 626,
+          height: 1000,
+          caption: "Side view showing the printed layers",
+        },
       ],
     },
     highlights: [
