@@ -128,7 +128,7 @@ const PROJECTS: Project[] = [
           alt: "Top view of the printed lattice tile next to a ruler for scale",
           width: 840,
           height: 1000,
-          caption: "Printed lattice tile, with a ruler for scale",
+          caption: "Printed lattice tile (100 × 100 mm), with a ruler for scale",
         },
         {
           src: "/images/thesis/tile-layers.jpg",
